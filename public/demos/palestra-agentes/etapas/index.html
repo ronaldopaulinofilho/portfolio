@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etapas com agentes — Atendimento</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>Loja Fluida · Atendimento</strong>
+    <nav>
+      <button class="btn ghost" id="abrir-relogio">Abrir o relógio ↗</button>
+    </nav>
+  </header>
+
+  <main class="painel">
+    <section class="col-pedidos">
+      <div class="cab">
+        <h1>Pedidos com entrega vencida</h1>
+        <label class="falha"><input type="checkbox" id="simular-falha"> Simular falha da transportadora</label>
+      </div>
+      <table id="pedidos">
+        <thead><tr><th>Pedido</th><th>Cliente</th><th>Status</th><th>Previsão</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="acoes-topo">
+        <button class="btn" id="pedir">✦ Pedir ao agente: resolver os atrasos</button>
+        <button class="btn ghost" id="recomecar">Recomeçar</button>
+      </p>
+    </section>
+
+    <aside class="col-agente">
+      <!-- Etapa 2: o que ele está fazendo agora -->
+      <section class="bloco">
+        <h2>Agora</h2>
+        <ol id="agora" class="agora"><li class="vazio">O agente está parado.</li></ol>
+      </section>
+
+      <!-- A regra decide a etapa, não o agente -->
+      <details class="bloco" open>
+        <summary><h2>Regras do agente</h2></summary>
+        <table id="regras" class="regras"><tbody></tbody></table>
+      </details>
+
+      <!-- Etapa 3: o que ele fez sozinho fica aqui -->
+      <section class="bloco">
+        <h2>Log</h2>
+        <p id="resumo" class="resumo"></p>
+        <ol id="log" class="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Etapa 1: pedir licença antes de agir -->
+  <dialog id="licenca">
+    <form method="dialog">
+      <p class="aguardando">Aguardando sua confirmação</p>
+      <h2 id="licenca-titulo"></h2>
+      <p id="licenca-motivo" class="motivo"></p>
+      <div id="licenca-campos"></div>
+      <p id="licenca-volta" class="volta"></p>
+      <label class="sempre"><input type="checkbox" id="licenca-sempre"> Permitir isto sem perguntar da próxima vez</label>
+      <!-- confirmar e recusar com o mesmo peso: recusa escondida não é recusa -->
+      <div class="par">
+        <button class="btn" value="sim" autofocus>Confirmar</button>
+        <button class="btn contorno" value="nao">Recusar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Etapa 3: aviso do que foi feito sozinho -->
+  <div id="aviso" popover="manual" class="aviso">
+    <p id="aviso-texto"></p>
+    <div class="par">
+      <button class="btn ghost" id="aviso-log">Ver no log</button>
+      <button class="btn ghost" id="aviso-fechar">Ok</button>
+    </div>
+  </div>
+
+  <script src="toque.js"></script>
+  <script src="agente.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>

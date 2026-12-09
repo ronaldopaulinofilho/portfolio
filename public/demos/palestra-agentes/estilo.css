@@ -1,0 +1,284 @@
+/* Deck da palestra no estilo do design system (Sarabun leve, campo #f6fafe, vidro fosco, espectro). */
+
+@font-face { font-family: 'Sarabun'; font-weight: 200; font-display: swap; src: url(fontes/sarabun-200-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Sarabun'; font-weight: 200; font-display: swap; src: url(fontes/sarabun-200-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Sarabun'; font-weight: 400; font-display: swap; src: url(fontes/sarabun-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Sarabun'; font-weight: 400; font-display: swap; src: url(fontes/sarabun-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Sarabun'; font-weight: 500; font-display: swap; src: url(fontes/sarabun-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Sarabun'; font-weight: 600; font-display: swap; src: url(fontes/sarabun-600-latin.woff2) format('woff2'); }
+
+:root {
+  /* do design system */
+  --campo: #f6fafe;            /* scene field: o chão de tudo */
+  --corpo: #010103;            /* model body: o escuro */
+  --tinta: #000000;            /* texto principal */
+  --suave: rgba(0, 0, 0, .7);  /* body text */
+  --mudo: rgba(0, 0, 0, .6);   /* muted */
+  --fio: rgba(0, 0, 0, .1);    /* hairline */
+  --vidro: rgba(255, 255, 255, .55);
+  --azul: #0091ff; --ciano: #00aaff; --roxo: #8000ff; --rosa: #ff0099; --quente: #ff0000;
+  --espectro: linear-gradient(to right, #0091ff, #00aaff, #8000ff, #ff0099, #ff0000);
+  --acento: var(--roxo);
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: 'Sarabun', system-ui, sans-serif; color: var(--tinta);
+  background: var(--campo); transition: background-color .5s ease;
+  -webkit-font-smoothing: antialiased;
+}
+p, h1, h2, h3 { margin: 0; }
+
+/* ---------- palco: o campo de pontos fica atrás de tudo, inclusive das bordas ---------- */
+#campo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; transition: opacity .5s ease; }
+body[data-tema="escuro"] { background: var(--corpo); }
+body[data-tema="demo"] #campo { opacity: 0; }
+
+.deck {
+  position: fixed; left: 50%; top: 50%; width: var(--largura, 1920px); height: var(--altura, 1080px); z-index: 1;
+  transform: translate(-50%, -50%) scale(var(--escala, 1)); transform-origin: center;
+}
+
+/* ---------- slide ---------- */
+section {
+  position: absolute; inset: 0; display: none; flex-direction: column; gap: 40px;
+  padding: 128px 128px 160px; font-size: 32px; line-height: 1.4; color: var(--tinta); isolation: isolate;
+}
+section.ativo { display: flex; animation: aparece .45s ease both; }
+@keyframes aparece { from { opacity: 0; } }
+section > aside { display: none; }
+/* título em cima; o resto fica centralizado no espaço entre o título e o rodapé.
+   Slides com .spacer ou com bloco que estica (flex:1) não mudam: eles já ocupam a altura. */
+section > .head + :not(.foot):not(aside):not(.spacer) { margin-top: auto; }
+section > :not(.foot):not(aside):not(.spacer):not(.head):has(+ .foot) { margin-bottom: auto; }
+
+/* vidro (antigo "warm"): painel de vidro fosco branco sobre o campo, sem gradiente */
+section.warm::before {
+  content: ''; position: absolute; inset: 40px; z-index: -1; border-radius: 32px;
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(255,255,255,.8); box-shadow: 0 8px 32px rgba(0,0,0,.06), inset 0 0 0 1px rgba(0,0,0,.04);
+  -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px);
+}
+
+/* escuro (antigo "dark") */
+section.dark { color: #f6fafe; --suave: rgba(246,250,254,.72); --mudo: rgba(246,250,254,.6); --fio: rgba(255,255,255,.14); --acento: var(--ciano); }
+
+/* destaque (antigo "accent"): a tela inteira em vidro branco, sem gradiente */
+section.accent::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: rgba(255,255,255,.7); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px);
+}
+
+/* ---------- tipografia ---------- */
+h1 { font-weight: 200; font-size: 150px; line-height: 1.0; letter-spacing: -.02em; }
+h2 { font-weight: 200; font-size: 84px; line-height: 1.06; letter-spacing: -.02em; }
+h3 { font-weight: 400; font-size: 48px; line-height: 1.15; }
+.big { font-weight: 200; font-size: 150px; line-height: 1.0; letter-spacing: -.02em; }
+b, strong { font-weight: 600; }
+
+.eyebrow { font-size: 24px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta); }
+.eyebrow::before { content: '( '; }
+.eyebrow::after { content: ' )'; }
+section.dark .eyebrow { color: #f6fafe; }
+
+.head { display: flex; flex-direction: column; gap: 18px; position: relative; }
+/* a faixa de espectro de 1px sob os rótulos */
+.head:has(.eyebrow)::after { content: ''; order: -1; display: block; height: 2px; width: 220px; background: var(--espectro); margin-top: 8px; }
+.head .eyebrow { order: -1; }
+
+.lead { font-size: 44px; line-height: 1.3; font-weight: 200; color: var(--suave); }
+.body { font-size: 32px; color: var(--suave); }
+.caption { font-size: 28px; color: var(--suave); }
+.hi { background: var(--espectro); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 500; }
+section.dark .hi { background: linear-gradient(to right, #00aaff, #b36bff, #ff4dbd); -webkit-background-clip: text; background-clip: text; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1200px; font-size: 22px; letter-spacing: .02em; color: var(--mudo); }
+
+/* número do slide: escondido na tela (a janela do apresentador mostra a posição) */
+.contador { display: none; }
+
+/* ---------- layout ---------- */
+.spacer { flex: 1; }
+.row { display: flex; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+/* cartão = painel de vidro */
+.card {
+  background: var(--vidro); border: 1px solid rgba(255,255,255,.7); border-radius: 32px; padding: 40px;
+  display: flex; flex-direction: column; gap: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.05), inset 0 0 0 1px rgba(0,0,0,.04);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+section.dark .card { background: rgba(14,15,24,.88); border-color: rgba(255,255,255,.14); box-shadow: none; }
+.card .num { font-size: 42px; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
+.card .txt { font-size: 30px; color: var(--suave); }
+/* destaque: borda de espectro */
+.card.on { border: 2px solid transparent; background: linear-gradient(var(--campo), var(--campo)) padding-box, var(--espectro) border-box; }
+section.dark .card.on { background: linear-gradient(#0b0c14, #0b0c14) padding-box, var(--espectro) border-box; }
+
+/* código */
+.code { background: var(--corpo); border-radius: 32px; padding: 48px 56px; display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+.code .ln { font-family: var(--mono); font-size: 30px; line-height: 1.55; color: #eef2f8; white-space: nowrap; }
+.code .k { color: #33bbff; }
+.code .s { color: #ff7ac8; }
+.code .c { color: #8e97aa; }
+
+/* pílula: contorno de 1px, como os botões do design system */
+.pill { font-family: var(--mono); font-size: 26px; border: 1px solid currentColor; border-radius: 2.5rem; padding: 8px 26px; background: rgba(255,255,255,.1); }
+section.dark .pill { color: #f6fafe; }
+
+.fragment { opacity: .12; transition: opacity .35s ease; }
+.fragment.visible { opacity: 1; }
+
+.rise { animation: sobe .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes sobe { from { opacity: 0; transform: translateY(24px); } }
+
+/* tabelas */
+/* tabela = cartão branco: cabeçalho azulado, linhas alternadas suaves, primeira coluna em destaque */
+table {
+  border-collapse: separate; border-spacing: 0; width: 100%; background: #fff; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06);
+}
+th { text-align: left; font-weight: 500; font-size: 22px; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta); padding: 18px 24px; background: #eaf2fb; }
+td { padding: 13px 24px; border-top: 1px solid rgba(0,0,0,.06); vertical-align: top; }
+tr:nth-child(odd):not(:first-child) td { background: #f7fafd; }
+td:first-child { font-weight: 500; }
+
+/* marcadores e ícones vindos do deck antigo */
+.marca { display: inline-block; width: 4px; height: 64px; border-radius: 4px; background: var(--espectro); background: linear-gradient(#0091ff, #8000ff, #ff0099); flex: none; }
+.icone { width: 44px; height: 44px; color: var(--acento); flex: none; }
+.conector { display: block; width: 72px; height: 2px; background: var(--espectro); position: relative; flex: none; }
+.conector::before, .conector::after { content: ''; position: absolute; top: 50%; width: 10px; height: 10px; border-top: 2px solid; border-right: 2px solid; }
+.conector::before { left: 0; transform: translate(0, -50%) rotate(-135deg); color: #0091ff; }
+.conector::after { right: 0; transform: translate(0, -50%) rotate(45deg); color: #ff0099; }
+
+/* ---------- componentes do estudo ---------- */
+.comp { flex: 1; display: grid; grid-template-columns: 620px 1fr; gap: 72px; align-items: center; }
+.comp .head h2 { font-size: 68px; }
+.comp img { width: 100%; border-radius: 32px; background: #fff; box-shadow: 0 8px 32px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.06); }
+.passos { display: flex; flex-direction: column; gap: 20px; counter-reset: passo; }
+.passos p { font-size: 30px; color: var(--suave); display: flex; gap: 20px; align-items: baseline; }
+.passos p::before { counter-increment: passo; content: counter(passo, decimal-leading-zero); flex: none; width: 52px; height: 52px; border-radius: 50%; border: 1px solid currentColor; color: var(--tinta); font-size: 20px; letter-spacing: .04em; display: grid; place-items: center; transform: translateY(10px); }
+section.dark .passos p::before { color: #f6fafe; }
+
+/* tabela de dispositivos */
+.tabela {
+  display: grid; grid-template-columns: 220px 1fr 1fr 1fr; background: #fff; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06);
+}
+.tabela p { font-size: 26px; line-height: 1.3; padding: 16px 24px; border-top: 1px solid rgba(0,0,0,.06); color: var(--suave); }
+.tabela .th { font-size: 22px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta); background: #eaf2fb; border-top: 0; padding: 18px 24px; }
+.tabela .rh { font-weight: 500; font-size: 30px; color: var(--tinta); }
+section.dark .tabela .th, section.dark .tabela .rh { color: #f6fafe; }
+
+/* arquitetura */
+.caixa { border: 2px solid transparent; border-radius: 32px; padding: 28px 40px; text-align: center; background: linear-gradient(#0b0c14, #0b0c14) padding-box, var(--espectro) border-box; }
+.caixa .num { font-size: 42px; font-weight: 500; }
+.caixa .txt { font-size: 26px; color: var(--suave); }
+.fluxo { font-family: var(--mono); font-size: 26px; color: var(--acento); text-align: center; }
+.telas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.telas .card { padding: 28px; align-items: center; text-align: center; gap: 12px; }
+.telas .card .num { font-size: 34px; }
+.telas .card .txt { font-size: 24px; }
+
+/* mascotes: imagem + três motivos */
+.mascote { display: grid; grid-template-columns: 900px 1fr; gap: 64px; align-items: center; }
+.mascote img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 32px; box-shadow: 0 8px 32px rgba(0,0,0,.08); }
+.motivos { display: flex; flex-direction: column; gap: 28px; }
+.motivos > div { padding-left: 24px; border-left: 2px solid transparent; border-image: linear-gradient(#0091ff, #8000ff, #ff0099) 1; }
+.motivos .num { font-size: 36px; font-weight: 500; }
+.motivos .txt { font-size: 27px; line-height: 1.35; color: var(--suave); }
+
+/* ---------- demo ao vivo dentro do slide ---------- */
+section.demo-ao-vivo { padding: 48px 64px 72px; gap: 24px; }
+.demo-ao-vivo .head { flex-direction: row; align-items: baseline; gap: 32px; cursor: default; }
+.demo-ao-vivo .head::after { display: none; }
+.demo-ao-vivo h2 { font-size: 48px; }
+.janelas { flex: 1; display: grid; gap: 24px; min-height: 0; }
+.janelas.duas { grid-template-columns: 1fr 420px; }
+.janelas iframe { width: 100%; height: 100%; border: 0; border-radius: 24px; background: #fff; box-shadow: 0 8px 32px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.08); }
+.janelas iframe.relogio { background: #2a2d36; }
+
+/* ---------- janela do apresentador (?apresentador) ---------- */
+body.apresentador { overflow: auto; background: #0b0c14; color: #eef2f8; }
+body.apresentador #campo, body.apresentador .deck { display: none; }
+.ap { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr; gap: 20px; padding: 20px; height: 100vh; }
+.ap-topo { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; letter-spacing: .06em; text-transform: uppercase; }
+.ap-relogio { font-size: 40px; font-weight: 200; letter-spacing: 0; }
+.ap-col { display: grid; gap: 16px; align-content: start; min-height: 0; }
+.ap iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: var(--campo); }
+.ap small { color: #9aa3b5; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+
+/* miniatura (usada pelo apresentador): sem animação */
+body.mini .rise, body.mini section.ativo { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, section.ativo { animation: none !important; }
+  .fragment { transition: none; }
+}
+
+/* slides de código: explicação em português à esquerda, código curto à direita */
+.explica { display: grid; grid-template-columns: 560px 1fr; gap: 64px; align-items: center; }
+.porque { display: flex; flex-direction: column; gap: 36px; }
+.porque p { font-size: 32px; line-height: 1.3; color: var(--suave); }
+.porque p b { color: var(--tinta); font-weight: 500; }
+.porque .rot { font-size: 22px; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta); margin-bottom: 8px; padding-left: 16px; border-left: 3px solid; border-image: var(--espectro) 1; }
+.explica .code { padding: 44px 48px; }
+.explica .code .ln { font-size: 28px; color: rgba(238,242,248,.55); }
+.explica .code .ln.chave { color: #fff; }
+.explica .code .ln.chave::before { content: ''; }
+.explica .code .c { color: #8e97aa; }
+
+/* slide de padrão: a pergunta que ele responde, numa linha própria sob o rótulo */
+.responde { font-size: 32px; color: var(--suave); margin-top: -28px; }
+.responde b { font-weight: 400; color: #f6fafe; }
+
+/* slide de padrão: a base de pesquisa, duas referências lado a lado */
+.pesquisa { display: flex; flex-direction: column; gap: 16px; }
+.pesquisa .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.pesquisa .refs > div { padding-left: 20px; border-left: 2px solid; border-image: var(--espectro) 1; }
+.pesquisa .refs p { font-size: 26px; line-height: 1.3; color: var(--suave); }
+.pesquisa .refs p.quem { font-size: 22px; letter-spacing: .02em; color: #f6fafe; margin-bottom: 6px; }
+
+/* slide "o clique era o consentimento": ilustração de um clique em Confirmar */
+#clique .clique-grid { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 110px; }
+#clique .clique-grid > div { display: flex; flex-direction: column; gap: 36px; }
+#clique h1 { font-size: 132px; }
+.ilustra-clique { width: 520px; height: 372px; overflow: visible; }
+.ilustra-clique .onda { transform-origin: 484px 276px; animation: onda-clique 2s ease-out infinite; }
+@keyframes onda-clique { from { transform: scale(.4); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ilustra-clique .onda { animation: none; opacity: .5; } }
+
+/* slide das três perguntas: uma interrogação grande, no espectro */
+#age .head { align-items: center; text-align: center; }
+#age .grid3 .card { text-align: center; align-items: center; }
+#age .foot { left: 0; right: 0; width: auto; text-align: center; }
+
+/* slide dos seis padrões: nomes dos padrões em linha única */
+.num.com-icone { display: flex; align-items: center; gap: 18px; }
+.num.com-icone { font-size: 38px; white-space: nowrap; }
+
+
+/* mascotes: título, rótulo e legenda centralizados; imagem e motivos como um bloco no meio */
+#mascotes .head { align-items: center; text-align: center; }
+#mascotes .mascote { grid-template-columns: 860px 640px; justify-content: center; }
+#mascotes .caption { text-align: center; }
+
+/* agentes de pelúcia em three.js (agentes3d/), à direita do texto */
+.agentes-3d { position: absolute; right: 10px; bottom: 70px; width: 880px; height: 720px; border: 0; background: transparent; pointer-events: none; z-index: 0; }
+/* na conversa o título tem três linhas e vai mais longe: os agentes ficam mais à direita */
+.agentes-3d.conversa { width: 720px; height: 700px; bottom: 60px; }
+/* capa: painéis de vidro em coluna, na altura inteira, à direita do título */
+.agentes-3d.capa-3d { top: 0; bottom: 0; right: 0; width: 720px; height: 1080px; }
+section:has(.agentes-3d) > :not(.agentes-3d):not(.foot):not(aside) { position: relative; z-index: 1; }
+#futuro-pergunta h1 { font-size: 120px; max-width: 1100px; }
+
+
+/* títulos fixos: entram com o slide, sem animação própria */
+h1.rise, h2.rise { animation: none; }
+
+/* passador: tela preta com '.' ou 'b' */
+body.apagado::after { content: ''; position: fixed; inset: 0; background: #000; z-index: 9999; }

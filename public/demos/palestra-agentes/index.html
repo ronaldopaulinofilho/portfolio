@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentes precisam de interfaces? — TDC</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-tema="claro">
+<!--
+  Deck da palestra. Cada <section> é um slide (1920×1080). Sem notas de fala.
+  Teclas: → / espaço próximo · ← anterior · P janela do apresentador · F tela cheia
+          G + número + Enter vai para o slide · R recarrega a demo do slide.
+  Rodar: na pasta Apresentacao-TDC, python3 -m http.server 8080 --bind 127.0.0.1
+         e abrir http://127.0.0.1:8080/02-slides/html/
+-->
+<canvas id="campo" aria-hidden="true"></canvas>
+<main class="deck" id="deck">
+
+<section id="cover" class="dark">
+<iframe class="agentes-3d capa-3d" data-src="capa3d/index.html" title="Um agente passando pelas três etapas: pedir licença, mostrar enquanto faz, agir e avisar" tabindex="-1" aria-hidden="true"></iframe>
+</div>
+<p class="eyebrow rise" style="--i:0">TDC · Trilha Future Interaction Design</p>
+<div class="spacer"></div>
+<h1 class="rise" style="--i:1">Agentes precisam<br>de interfaces?</h1>
+<p class="lead rise" style="--i:2">Confiança e fluidez com o que o navegador já faz</p>
+<div class="spacer"></div>
+<div class="row rise" style="--i:3; align-items:center">
+<span class="marca" aria-hidden="true"></span>
+<p style="font-size:32px">Ronaldo Paulino Filho · www.ronaldopaulinofilho.com.br</p>
+</div>
+</section>
+
+<section id="clique">
+<p class="eyebrow">Quando o software age sozinho</p>
+<div class="spacer"></div>
+<div class="clique-grid">
+<div>
+<h1 class="rise" style="--i:0">O clique era<br>o consentimento.</h1>
+<p class="lead rise" style="--i:1">Cada mudança na tela começava num gesto seu.<br>A interface só precisava responder.</p>
+</div>
+<svg class="ilustra-clique rise" style="--i:2" viewBox="0 0 560 400" role="img" aria-label="Uma janela pergunta se pode enviar o e-mail; o cursor clica em Confirmar">
+<defs><filter id="sombra-clique" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-opacity=".10"/></filter></defs>
+<rect x="20" y="20" width="520" height="300" rx="28" fill="#fff" filter="url(#sombra-clique)"/>
+<rect x="20.5" y="20.5" width="519" height="299" rx="27.5" fill="none" stroke="rgba(0,0,0,.07)"/>
+<text x="60" y="94" font-family="Sarabun, sans-serif" font-size="30" font-weight="500" fill="#0b0c14">Enviar o e-mail?</text>
+<text x="60" y="140" font-family="Sarabun, sans-serif" font-size="24" fill="#5b6270">Para: equipe@empresa.com</text>
+<text x="60" y="174" font-family="Sarabun, sans-serif" font-size="24" fill="#5b6270">Assunto: Relatório da semana</text>
+<rect x="196" y="230" width="136" height="56" rx="28" fill="#fff" stroke="rgba(0,0,0,.18)"/>
+<text x="264" y="266" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="24" fill="#0b0c14">Cancelar</text>
+<rect x="348" y="230" width="152" height="56" rx="28" fill="#0b0c14"/>
+<text x="424" y="266" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="24" font-weight="500" fill="#fff">Confirmar</text>
+<circle class="onda" cx="484" cy="276" r="22" fill="none" stroke="#0091ff" stroke-width="2.5"/>
+<path d="M484 276 v54 l14 -13 l11 24 l10 -4.5 l-11 -23.5 l19.5 -1.5 z" fill="#0b0c14" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+</div>
+<div class="spacer"></div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="age">
+<div class="head">
+<p class="eyebrow">Quando o software age sozinho</p>
+<h2>Três perguntas que toda interface de agente precisa responder</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:1"><p class="eyebrow">Pergunta 1</p><p class="num">O que está acontecendo agora?</p><p class="txt">Progresso e mudanças à vista, não uma tela parada ou que pisca.</p></div>
+<div class="card rise" style="--i:2"><p class="eyebrow">Pergunta 2</p><p class="num">Posso confiar nisso?</p><p class="txt">O que foi feito, com os dados exatos, para dar para conferir.</p></div>
+<div class="card rise" style="--i:3"><p class="eyebrow">Pergunta 3</p><p class="num">Ainda estou no controle?</p><p class="txt">Confirmar, recusar, desfazer. Corrigir quando o agente erra.</p></div>
+</div>
+<p class="foot">Do estudo “Componentes de UI para Interfaces de IA” · www.ronaldopaulinofilho.com.br</p>
+</section>
+
+<section id="padroes" class="warm">
+<div class="head">
+<p class="eyebrow">Quando o software age sozinho</p>
+<h2>Seis padrões para três perguntas</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:1">
+<p class="txt">O que está acontecendo agora?</p>
+<p class="num com-icone rise" style="--i:4">Mostrar a mudança</p>
+<p class="num com-icone rise" style="--i:5">Estado honesto</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="txt">Posso confiar nisso?</p>
+<p class="num com-icone rise" style="--i:6">Auditoria</p>
+</div>
+<div class="card rise" style="--i:3">
+<p class="txt">Ainda estou no controle?</p>
+<p class="num com-icone rise" style="--i:7">Preview</p>
+<p class="num com-icone rise" style="--i:8">Parar e desfazer</p>
+<p class="num com-icone rise" style="--i:9">Autonomia por etapas</p>
+</div>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="comp-abre" class="dark">
+<div class="head">
+<p class="eyebrow">Depois dos padrões: as peças</p>
+<h2>Os componentes de uma interface de IA</h2>
+<p class="lead">&nbsp;Cada uma existe para responder a uma das três perguntas.</p>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:1"><p class="eyebrow">O que está acontecendo?</p><p class="txt">Campo de mensagem<br>Progresso<br>Raciocínio<br>Chamada de ferramenta<br>Consumo de tokens</p></div>
+<div class="card rise" style="--i:2"><p class="eyebrow">Posso confiar?</p><p class="txt">Fontes</p></div>
+<div class="card rise" style="--i:3"><p class="eyebrow">Estou no controle?</p><p class="txt">Pedir licença<br>Refazer, editar, avaliar<br>Espaço próprio</p></div>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="mapa">
+<div class="head">
+<h2>Cada padrão já existe no navegador</h2>
+</div>
+<table style="font-size:26px; color:var(--tinta)">
+<tr><th style="width:18%">Padrão</th><th style="width:32%">O que a pessoa vê</th><th style="width:26%">O que o navegador dá</th><th>Responde</th></tr>
+<tr><td>1 · Preview</td><td>Mostra o plano e você aprova</td><td>&lt;dialog&gt;</td><td>Ainda estou no controle?</td></tr>
+<tr><td>2 · Mostrar a mudança</td><td>A troca aparece animada</td><td>View Transitions</td><td>O que está acontecendo?</td></tr>
+<tr><td>3 · Parar e desfazer</td><td>“Parar” durante, “Desfazer” depois</td><td>AbortController · popover + anchor</td><td>Ainda estou no controle?</td></tr>
+<tr><td>4 · Estado honesto</td><td>Diz se pensa, espera ou terminou</td><td>@starting-style · :has() · popover="hint"</td><td>O que está acontecendo?</td></tr>
+<tr><td>5 · Autonomia</td><td>Você escolhe quanto ele faz sozinho</td><td>@container + :has()</td><td>Ainda estou no controle?</td></tr>
+<tr><td>6 · Auditoria</td><td>Histórico do que fez e por quê</td><td>animation-timeline: scroll() / view()</td><td>Posso confiar?</td></tr>
+</table>
+<p class="caption">Quase nada disso é novo: carregamento, confirmação, histórico. Novo é o software agir sozinho.</p>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="biblioteca" class="warm">
+<div class="head">
+<p class="eyebrow">E com biblioteca?</p>
+<h2>Também dá. O navegador só leva vantagem</h2>
+<p class="lead">Radix, Framer Motion, Floating UI: todos os padrões saem com qualquer pilha.</p>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:1"><p class="num">Peso</p><p class="txt">Os padrões em poucos KB, sem dependência para atualizar.</p></div>
+<div class="card rise" style="--i:2"><p class="num">Qualquer lugar</p><p class="txt">Página sem React, widget embutido, ou a tela que o próprio agente de IA gera na hora.</p></div>
+<div class="card rise" style="--i:3"><p class="num">Acessível</p><p class="txt">&lt;dialog&gt; e popover já resolvem foco, Esc e leitor de tela.</p></div>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="novo" class="dark">
+<div class="head">
+<p class="eyebrow">O que mudou</p>
+<h2>Os padrões são antigos. Novo é quem age.</h2>
+<p class="lead">Antes, quem clicava era você. Agora o agente de IA decide sozinho.</p>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:1"><p class="num">Um plano que não é seu</p><p class="txt">O preview mostra o que o agente pretende fazer, não só confirma o seu clique.</p></div>
+<div class="card rise" style="--i:2"><p class="num">Erro em silêncio</p><p class="txt">O modelo não é determinístico. Mostrar a mudança e desfazer viram proteção.</p></div>
+<div class="card rise" style="--i:3"><p class="num">Ninguém olhando</p><p class="txt">O histórico vira o único jeito de saber o que aconteceu e por quê.</p></div>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="preview-padrao" class="dark">
+<p class="eyebrow">Padrão 1 de 6</p>
+<p class="responde">Responde à pergunta: <b>“Ainda estou no controle?”</b></p>
+<div class="spacer"></div>
+<h1 class="rise" style="--i:0">Preview</h1>
+<p class="lead rise" style="--i:1">Dizer o que vai fazer. Deixar a pessoa escolher.</p>
+<p class="body rise" style="--i:2">Confirmar e recusar com o mesmo peso: recusa escondida não é recusa.</p>
+<div class="spacer"></div>
+<div class="pesquisa rise" style="--i:4">
+<p class="eyebrow">Base de pesquisa</p>
+<div class="refs">
+<div><p class="quem">Anthropic, 2026 · Claude Code auto mode</p><p>As pessoas aceitam 93% dos pedidos de permissão. Pedir licença para tudo vira clique automático.</p></div>
+<div><p class="quem">Salerno et al., 2026 · Let the Agent Do It?</p><p>Separar recusar uma ação de recusar a abordagem inteira.</p></div>
+</div>
+</div>
+<p class="pill rise" style="--i:3; align-self:flex-start">&lt;dialog&gt;</p>
+</section>
+
+<section id="comp-licenca" class="warm">
+<div class="comp">
+<div class="head">
+<p class="eyebrow">Ainda estou no controle?</p>
+<h2>Pedir licença antes de agir</h2>
+<div class="passos rise" style="--i:1; margin-top:24px">
+<p>Ação descrita em linguagem humana</p>
+<p>Dados exatos, editáveis ali mesmo</p>
+<p>Confirmar e recusar com o mesmo peso</p>
+</div>
+</div>
+<img class="rise" style="--i:2" src="img/licenca.webp" alt="Pedir licença antes de agir: componente do estudo">
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="mudou-padrao" class="dark">
+<p class="eyebrow">Padrão 2 de 6</p>
+<p class="responde">Responde à pergunta: <b>“O que está acontecendo agora?”</b></p>
+<div class="spacer"></div>
+<h1 class="rise" style="--i:0">Mostrar o que mudou</h1>
+<p class="lead rise" style="--i:1">A mudança precisa ser vista, não descoberta depois.</p>
+<div class="spacer"></div>
+<div class="pesquisa rise" style="--i:4">
+<p class="eyebrow">Base de pesquisa</p>
+<div class="refs">
+<div><p class="quem">Salerno et al., 2026 · Let the Agent Do It?</p><p>As pessoas entendem o agente pelo que conseguem ver e revisar diretamente.</p></div>
+</div>
+</div>
+<p class="pill rise" style="--i:2; align-self:flex-start">View Transitions</p>
+</section>
+
+<section id="comp-espaco" class="warm">
+<div class="comp">
+<div class="head">
+<p class="eyebrow">Ainda estou no controle?</p>
+<h2>Um espaço próprio para o que vai ser guardado</h2>
+<div class="passos rise" style="--i:1; margin-top:24px">
+<p>Documento fixo ao lado da conversa</p>
+<p>Ajuste só no trecho marcado</p>
+<p>Mudanças destacadas e versões</p>
+</div>
+</div>
+<img class="rise" style="--i:2" src="img/espaco.webp" alt="Um espaço próprio para o que vai ser guardado: componente do estudo">
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="undo-padrao" class="dark">
+<p class="eyebrow">Padrão 3 de 6</p>
+<p class="responde">Responde à pergunta: <b>“Ainda estou no controle?”</b></p>
+<div class="spacer"></div>
+<h1 class="rise" style="--i:0">Parar e desfazer</h1>
+<p class="lead rise" style="--i:1">Parar durante. Desfazer depois, ao lado do que mudou.</p>
+<p class="body rise" style="--i:2">É o que transforma um erro do agente em ponto de partida, não em beco sem saída.</p>
+<div class="spacer"></div>
+<div class="pesquisa rise" style="--i:4">
+<p class="eyebrow">Base de pesquisa</p>
+<div class="refs">
+<div><p class="quem">Anthropic, 2026 · Measuring AI agent autonomy in practice</p><p>Com experiência, as pessoas aprovam menos antes e interrompem mais durante: de 5% para 9% dos turnos.</p></div>
+<div><p class="quem">Salerno et al., 2026 · Let the Agent Do It?</p><p>Permissões devem deixar claro o que dá para desfazer.</p></div>
+</div>
+</div>
+<p class="pill rise" style="--i:3; align-self:flex-start">AbortController · popover + anchor positioning</p>
+</section>
+
+<section id="comp-refazer" class="warm">
+<div class="comp">
+<div class="head">
+<p class="eyebrow">Ainda estou no controle?</p>
+<h2>Refazer, editar, avaliar</h2>
+<div class="passos rise" style="--i:1; margin-top:24px">
+<p>Gerar outra sem perder as anteriores</p>
+<p>Editar o próprio pedido abre outro caminho</p>
+<p>Avaliar ali mesmo, sem sair da conversa</p>
+</div>
+</div>
+<img class="rise" style="--i:2" src="img/refazer.webp" alt="Refazer, editar, avaliar: componente do estudo">
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="estado-padrao" class="dark">
+<p class="eyebrow">Padrão 4 de 6</p>
+<p class="responde">Responde à pergunta: <b>“O que está acontecendo agora?”</b></p>
+<div class="spacer"></div>
+<h1 class="rise" style="--i:0">Estado honesto</h1>
+<p class="lead rise" style="--i:1">Fazendo, feito ou falhou. E quanto já gastou.</p>
+<p class="body rise" style="--i:2">Um spinner não responde à pergunta. E nada de porcentagem inventada.</p>
+<div class="spacer"></div>
+<div class="pesquisa rise" style="--i:4">
+<p class="eyebrow">Base de pesquisa</p>
+<div class="refs">
+<div><p class="quem">Anthropic, 2026 · Measuring AI agent autonomy in practice</p><p>Supervisionar não é aprovar cada ação: é estar em posição de intervir quando importa.</p></div>
+<div><p class="quem">Dhanorkar, Passi e Vorvoreanu, 2026 · Human oversight of agentic systems</p><p>Desenvolvedores acompanham o agente em tempo real, não só revisam depois.</p></div>
+</div>
+</div>
+<p class="pill rise" style="--i:3; align-self:flex-start">@starting-style · :has() · popover="hint"</p>
+</section>
+
+<section id="comp-campo" class="warm">
+<div class="comp">
+<div class="head">
+<p class="eyebrow">Formular o pedido</p>
+<h2>O campo de mensagem</h2>
+<div class="passos rise" style="--i:1; margin-top:24px">
+<p>Upload em andamento bloqueia o envio</p>
+<p>O que muda o resultado fica à vista</p>
+<p>Gerando, enviar vira interromper</p>
+</div>
+</div>
+<img class="rise" style="--i:2" src="img/campo.webp" alt="O campo de mensagem: componente do estudo">
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="comp-progresso" class="warm">
+<div class="comp">
+<div class="head">
+<p class="eyebrow">O que está acontecendo agora?</p>
+<h2>Progresso que diz o que está sendo feito</h2>
+<div class="passos rise" style="--i:1; margin-top:24px">
+<p>Etapas em linguagem humana</p>
+<p>Tempo decorrido, não porcentagem inventada</p>
+<p>Recolhe quando termina</p>
+</div>
+</div>
+<img class="rise" style="--i:2" src="img/progresso.webp" alt="Progresso que diz o que está sendo feito: componente do estudo">
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="comp-raciocinio" class="warm">
+<div class="comp">
+<div class="head">
+<p class="eyebrow">O que está acontecendo agora?</p>
+<h2>Raciocínio que não compete com a resposta</h2>
+<div class="passos rise" style="--i:1; margin-top:24px">
+<p>Aberto enquanto é gerado</p>
+<p>Recolhido sozinho ao terminar</p>
+<p>Tipografia mais discreta que a resposta</p>
+</div>
+</div>
+<img class="rise" style="--i:2" src="img/raciocinio.webp" alt="Raciocínio que não compete com a resposta: componente do estudo">
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="comp-toolcall" class="warm">
+<div class="head">
+<p class="eyebrow">O que está acontecendo agora?</p>
+<h2>Chamada de ferramenta: quando o agente sai do texto e age</h2>
+</div>
+<div class="spacer"></div>
+<img class="rise" style="--i:1; width:100%; border-radius:24px; background:#FFFFFF; box-shadow:0 24px 64px rgba(18,21,31,.14)" src="img/toolcall.webp" alt="Os quatro estados de uma chamada de ferramenta: preenchendo, executando, concluída, com erro">
+<div class="spacer"></div>
+<p class="caption">Preenchendo · executando · concluída · com erro. É aqui que o agente deixa de conversar e passa a fazer.</p>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="autonomia-padrao" class="dark">
+<p class="eyebrow">Padrão 5 de 6</p>
+<p class="responde">Responde à pergunta: <b>“Ainda estou no controle?”</b></p>
+<div class="spacer"></div>
+<h1 class="rise" style="--i:0">Autonomia por etapas</h1>
+<p class="lead rise" style="--i:1">Sugerir, depois pedir licença, depois agir sozinho.</p>
+<div class="row rise" style="--i:2; align-items:center">
+<p class="pill">sugerir</p>
+<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4.5-4.5"/></svg>
+<p class="pill">pedir</p>
+<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4.5-4.5"/></svg>
+<p class="pill">agir</p>
+</div>
+<div class="spacer"></div>
+<div class="pesquisa rise" style="--i:4">
+<p class="eyebrow">Base de pesquisa</p>
+<div class="refs">
+<div><p class="quem">Anthropic, 2026 · Measuring AI agent autonomy in practice</p><p>Com o uso, a aprovação automática passa de 20% para mais de 40% das sessões.</p></div>
+<div><p class="quem">Feng, McDonald e Zhang, 2025 · Levels of Autonomy for AI Agents</p><p>Autonomia é decisão de design, não consequência da capacidade.</p></div>
+</div>
+</div>
+</section>
+
+<section id="auditoria-padrao" class="dark">
+<p class="eyebrow">Padrão 6 de 6</p>
+<p class="responde">Responde à pergunta: <b>“Posso confiar nisso?”</b></p>
+<div class="spacer"></div>
+<h1 class="rise" style="--i:0">Auditoria legível</h1>
+<p class="lead rise" style="--i:1">O que o agente fez, quando, e com quais dados.</p>
+<p class="body rise" style="--i:2">Citar o arquivo prova pouco. Citar a linha prova.</p>
+<div class="spacer"></div>
+<div class="pesquisa rise" style="--i:4">
+<p class="eyebrow">Base de pesquisa</p>
+<div class="refs">
+<div><p class="quem">Dhanorkar, Passi e Vorvoreanu, 2026 · Human oversight of agentic systems</p><p>Revisão depois do fato é uma das quatro formas de supervisão que surgem na prática.</p></div>
+<div><p class="quem">Chan et al., FAccT 2024 · Visibility into AI Agents</p><p>Registro de atividade: guardar o que o agente recebeu e fez, para analisar depois.</p></div>
+</div>
+</div>
+<p class="pill rise" style="--i:3; align-self:flex-start">animation-timeline: scroll() / view()</p>
+</section>
+
+<section id="comp-fontes" class="warm">
+<div class="comp">
+<div class="head">
+<p class="eyebrow">Posso confiar nisso?</p>
+<h2>Afirmações com de onde vieram</h2>
+<div class="passos rise" style="--i:1; margin-top:24px">
+<p>Referência curta ao lado da afirmação</p>
+<p>Prévia ao passar o mouse ou focar</p>
+<p>Lista completa recolhível no fim</p>
+</div>
+</div>
+<img class="rise" style="--i:2" src="img/fontes.webp" alt="Afirmações com de onde vieram: componente do estudo">
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="etapas-tres" class="dark">
+<div class="head">
+<p class="eyebrow">Etapas de interface com agentes</p>
+<h2>Nem toda ação merece a mesma interface</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:1"><p class="eyebrow">Antes · 1</p><p class="num">Pedir licença</p><p class="txt">O agente para e mostra o que vai fazer. A pessoa edita, confirma ou recusa.</p><p class="txt hi">Enviar e-mail, dar cupom, pagar</p></div>
+<div class="card rise" style="--i:2"><p class="eyebrow">Durante · 2</p><p class="num">Mostrar enquanto faz</p><p class="txt">Os passos aparecem com estado e tempo, e dá para interromper.</p><p class="txt hi">Consultar um sistema, buscar, comparar</p></div>
+<div class="card on rise" style="--i:3"><p class="eyebrow">Depois · 3</p><p class="num">Agir e avisar</p><p class="txt">Nada aparece enquanto faz. Depois vem um aviso curto e a entrada no log.</p><p class="txt hi">Mudar status, abrir chamado</p></div>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="etapas-criterio" class="warm">
+<div class="head">
+<p class="eyebrow">Etapas de interface com agentes</p>
+<h2>Quem decide a etapa é a regra, não o agente</h2>
+</div>
+<div class="tabela rise" style="--i:1; grid-template-columns: 1fr 520px">
+<p class="th">Se a ação…</p><p class="th">Etapa</p>
+<p>sai da empresa, custa dinheiro ou não tem volta</p><p class="rh">Pedir licença</p>
+<p>demora, pode falhar ou mexe em algo que a pessoa acompanha</p><p class="rh">Mostrar enquanto faz</p>
+<p>é interna e dá para desfazer</p><p class="rh">Agir e avisar</p>
+</div>
+<p class="lead rise" style="--i:2">A pessoa sobe o degrau: “permitir sem perguntar” vira regra, e a troca de regra também vai para o log.</p>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="etapas-aviso" class="warm">
+<div class="comp" style="grid-template-columns: 560px 1fr">
+<div class="head">
+<p class="eyebrow">Etapa 3 · Agir e avisar</p>
+<h2>Agir sozinho não é agir escondido</h2>
+<div class="passos rise" style="--i:1; margin-top:24px">
+<p>Um aviso curto no fim, não um por ação</p>
+<p>No log, “Feito sozinho” é o selo que mais se destaca</p>
+<p>Cada entrada diz porquê, qual regra e se dá para desfazer</p>
+</div>
+</div>
+<img class="rise" style="--i:2" src="img/painel-aviso.webp" alt="Painel da demo: pedidos atualizados, passos do agente, regras e o aviso “O agente fez 2 coisas sozinho”">
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="etapas-demo" class="dark">
+<div class="head">
+<p class="eyebrow">Demo</p>
+<h2>Um agente de atendimento, três etapas, duas telas</h2>
+</div>
+<div class="passos rise" style="--i:1">
+<p>“Resolver os atrasos”: os 14 pedidos viram atrasados sem aviso na hora</p>
+<p>A consulta aparece fazendo, falha, e eu tento de novo no relógio</p>
+<p>O e-mail pede licença: aprovo no relógio, segurando</p>
+<p>O cupom pede licença: recuso</p>
+<p>Aviso de “2 coisas feitas sozinho” e o log com Desfazer</p>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="demo-2-ao-vivo" class="demo-ao-vivo" data-passos="6">
+<div class="head"><p class="eyebrow">Demo</p><h2>Um agente, três etapas, duas telas</h2></div>
+<div class="janelas duas">
+<iframe data-src="etapas/index.html?auto" title="Demo: painel do agente"></iframe>
+<iframe class="relogio" data-src="etapas/relogio.html" title="Demo: relógio"></iframe>
+</div>
+</section>
+
+<section id="disp-arquitetura" class="dark">
+<div class="head">
+<p class="eyebrow">Wearables e outros dispositivos</p>
+<h2>Um agente, várias superfícies</h2>
+</div>
+<div class="caixa rise" style="--i:1; align-self:center; width:760px"><p class="num">O agente roda num lugar só</p><p class="txt">Plano, regras, execução e log</p></div>
+<p class="fluxo rise" style="--i:2">↓ eventos: pedir · passo · aviso · log &nbsp;&nbsp;&nbsp; ↑ decisões: sim · não · parar</p>
+<div class="telas">
+<div class="card rise" style="--i:3"><p class="num">Painel</p><p class="txt">Tudo, com detalhe</p></div>
+<div class="card on rise" style="--i:4"><p class="num">Relógio</p><p class="txt">Uma olhada, toque e vibração</p></div>
+<div class="card rise" style="--i:5"><p class="num">Fone</p><p class="txt">Voz, sim ou não</p></div>
+<div class="card rise" style="--i:6"><p class="num">Carro</p><p class="txt">Voz, e adiar</p></div>
+<div class="card rise" style="--i:7"><p class="num">Casa</p><p class="txt">Luz, som, resumo</p></div>
+</div>
+<p class="caption">Os dispositivos não rodam o agente: assinam os eventos e devolvem decisões. Na demo, BroadcastChannel; na vida real, push e websocket.</p>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="disp-mapa" class="warm">
+<div class="head">
+<p class="eyebrow">Wearables e outros dispositivos</p>
+<h2>As mesmas três etapas, em cada lugar</h2>
+</div>
+<div class="tabela rise" style="--i:1">
+<p class="th"></p><p class="th">Pedir licença</p><p class="th">Mostrar enquanto faz</p><p class="th">Agir e avisar</p>
+<p class="rh">Relógio</p><p>Segurar para confirmar o que não tem volta</p><p>Um passo, o tempo e Interromper</p><p>Vibração e “✓ 2 coisas”</p>
+<p class="rh">Fone</p><p>“Posso enviar?” Responde sim ou não</p><p>Silêncio. Só fala se travar</p><p>Resumo falado quando você pedir</p>
+<p class="rh">Óculos</p><p>Só o reversível. O resto vai para o celular</p><p>Indicador discreto no canto</p><p>Nada na hora. Vai para o log</p>
+<p class="rh">Carro</p><p>Adia para quando parar</p><p>Só por voz, sem tela</p><p>Resumo ao estacionar</p>
+<p class="rh">Casa</p><p>Pede no celular, não no alto-falante</p><p>Uma luz de “trabalhando”</p><p>Resumo da manhã</p>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="disp-regras" class="dark">
+<div class="head">
+<p class="eyebrow">Wearables e outros dispositivos</p>
+<h2>Quatro regras para telas pequenas e sem tela</h2>
+</div>
+<div class="grid2">
+<div class="card rise" style="--i:1"><p class="num">Uma decisão por vez</p><p class="txt">Nada de lista de aprovações no pulso.</p></div>
+<div class="card rise" style="--i:2"><p class="num">Sim e não com o mesmo peso</p><p class="txt">Se recusar é mais difícil que aceitar, não é escolha.</p></div>
+<div class="card rise" style="--i:3"><p class="num">Sem volta pede mais esforço</p><p class="txt">Segurar para confirmar, ou adiar para a tela grande.</p></div>
+<div class="card rise" style="--i:4"><p class="num">O detalhe fica a um passo</p><p class="txt">“Detalhes no painel”. O log é o mesmo em todo lugar.</p></div>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="disp-relogio" class="dark">
+<div class="head">
+<p class="eyebrow">O relógio da demo</p>
+<h2>As três etapas numa olhada</h2>
+</div>
+<div class="grid3" style="justify-items:center">
+<div class="head rise" style="--i:1; align-items:center"><img src="img/relogio-pedir.webp" alt="Relógio pedindo licença: Avisar clientes por e-mail, segure para confirmar ou recuse" style="width:440px; border-radius:106px"><p class="caption">Pedir licença: segurar 1 s</p></div>
+<div class="head rise" style="--i:2; align-items:center"><img src="img/relogio-passo.webp" alt="Relógio mostrando o passo atual: Consultando a transportadora, executando, com Interromper" style="width:440px; border-radius:106px"><p class="caption">Mostrar: passo, tempo, parar</p></div>
+<div class="head rise" style="--i:3; align-items:center"><img src="img/relogio-aviso.webp" alt="Relógio avisando: feito sozinho, 2 coisas" style="width:440px; border-radius:106px"><p class="caption">Agir e avisar: vibra e resume</p></div>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="futuro-pergunta" class="dark">
+<iframe class="agentes-3d conversa" data-src="agentes3d/index.html?cena=conversa" title="Dois agentes conversando" tabindex="-1" aria-hidden="true"></iframe>
+</div>
+<p class="eyebrow">Uma reflexão</p>
+<div class="spacer"></div>
+<h1 class="rise" style="--i:0">E quando o agente<br>conversar com outro agente?</h1>
+<p class="lead rise" style="--i:1">Sem tela no meio. Sem ninguém olhando.</p>
+<div class="spacer"></div>
+</section>
+
+<section id="futuro-a2a">
+<div class="head">
+<p class="eyebrow">Uma reflexão</p>
+<h2>A conversa que ninguém vê</h2>
+</div>
+<div class="row" style="align-items:center; gap:0">
+<div class="card on rise" style="--i:1; flex:1; align-items:center"><p class="num">Você</p></div>
+<span class="conector" aria-hidden="true"></span>
+<div class="card rise" style="--i:2; flex:1; align-items:center"><p class="num" style="width:249px;box-sizing:border-box">Seu agente</p></div>
+<span class="conector" aria-hidden="true"></span>
+<div class="card rise" style="--i:3; flex:1; align-items:center"><p class="num" style="width:313px;box-sizing:border-box">Agente da loja</p></div>
+<span class="conector" aria-hidden="true"></span>
+<div class="card rise" style="--i:4; flex:1; align-items:center"><p class="num" style="width:360px;box-sizing:border-box">Agente do frete</p></div>
+</div>
+<div class="grid2">
+<p class="body"><b>MCP</b>: o agente usa ferramentas e dados.</p>
+<p class="body"><b>A2A</b>: um agente conversa com outro agente.</p>
+</div>
+<p class="lead">Só a primeira seta tem tela. O resto acontece em protocolo.</p>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="futuro-sem-tela" class="warm">
+<div class="head">
+<p class="eyebrow">Uma reflexão</p>
+<h2>Sem tela não é sem interface. A interface muda de lugar.</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:1"><p class="eyebrow">Antes</p><p class="num">Combinar</p><p class="txt">Limites, orçamento e o que pode sem perguntar. O preview vira permissão.</p></div>
+<div class="card rise" style="--i:2"><p class="eyebrow">Durante</p><p class="num">Interromper</p><p class="txt">Só quando sai do combinado. A notificação vira o novo diálogo de confirmação.</p></div>
+<div class="card rise" style="--i:3"><p class="eyebrow">Depois</p><p class="num">Prestar contas</p><p class="txt">Um recibo legível do que foi feito. A auditoria vira o produto.</p></div>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="futuro-log">
+<div class="head">
+<p class="eyebrow">Uma reflexão</p>
+<h2>Quando o agente já decide sozinho, o log é a interface</h2>
+</div>
+<div class="row rise" style="--i:1; align-items:center; gap:20px">
+<p class="pill">sugerir</p>
+<p style="font-size:32px; color:var(--suave)">→</p>
+<p class="pill">pedir licença</p>
+<p style="font-size:32px; color:var(--suave)">→</p>
+<p class="pill">agir</p>
+<p style="font-size:32px; color:var(--suave)">→</p>
+<p class="pill" style="background:var(--tinta); color:#fff; border-color:var(--tinta)">agir e prestar contas</p>
+</div>
+<div class="card on rise" style="--i:2; gap:12px">
+<div class="row" style="justify-content:space-between">
+<p class="num">Hoje, 14:32 · Presente da Ana</p>
+<p class="num">R$ 189,00</p>
+</div>
+<p class="txt">Comprei a Luminária Arco na Loja X, com frete grátis.</p>
+<p class="txt"><b>Porque:</b> você permitiu compras até R$ 200 para aniversários.</p>
+<p class="txt"><b>Quem:</b> seu agente e o agente da Loja X, que ofereceu o frete.</p>
+<div class="row" style="align-items:center; gap:16px">
+<p class="txt">Reversível até 16/12</p>
+<p class="pill">Desfazer</p>
+<p class="pill">Não faça mais isso</p>
+<p class="pill">Ver conversa</p>
+</div>
+</div>
+<p class="foot">Exemplo ilustrativo · o log da demo segue este formato</p>
+</section>
+
+<section id="mascotes" class="warm">
+<div class="head">
+<p class="eyebrow">Uma reflexão</p>
+<h2>Por que os agentes viraram bichinhos?</h2>
+</div>
+<div class="mascote">
+<img class="rise" style="--i:1" src="img/mascotes-agentes.jpg" alt="Quatro mascotes de feltro com tela no rosto, cada um com uma ferramenta: notebook, prancheta, lupa e calendário">
+<div class="motivos">
+<div class="rise" style="--i:2"><p class="num">Confiança</p><p class="txt">O agente lê o e-mail, mexe na agenda e paga. Um rosto amigável facilita liberar esse acesso.</p></div>
+<div class="rise" style="--i:3"><p class="num">Escala humana</p><p class="txt">“Já conheceu o dots?” é mais fácil do que explicar um agente autônomo.</p></div>
+<div class="rise" style="--i:4"><p class="num">Hardware</p><p class="txt">Primeiro o personagem no app. Depois no chaveiro, nos óculos, no bolso.</p></div>
+</div>
+</div>
+<p class="caption">O risco: a fofura também esconde. O Clippy já foi esse rosto amigável.</p>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<section id="futuro-resposta" class="accent">
+<p class="eyebrow">Agentes precisam de interfaces?</p>
+<div class="spacer"></div>
+<h1 class="rise" style="--i:0">Menos telas.<br>Mais interface nos momentos de confiança.</h1>
+<p class="lead rise" style="--i:1">Pedir, mostrar, desfazer e prestar contas não somem. Ficam mais importantes.</p>
+<div class="spacer"></div>
+</section>
+
+<section id="obrigado" class="warm">
+<div class="head">
+<p class="eyebrow">TDC · Future Interaction Design</p>
+<h2>Obrigado.</h2>
+<p class="lead">Ronaldo Paulino Filho</p>
+</div>
+<div class="row" style="gap:64px; align-items:center">
+<div style="display:flex; flex-direction:column; align-items:center; gap:16px">
+<img src="img/qr-portfolio.svg" alt="QR code para o site www.ronaldopaulinofilho.com.br" style="width:360px; height:360px; border-radius:24px; background:#fff; box-shadow:0 8px 32px rgba(0,0,0,.08), 0 0 0 1px rgba(0,0,0,.06)">
+</div>
+<div style="display:flex; flex-direction:column; gap:32px">
+<p><b>Mais informações e site</b><br><span style="color:var(--suave)">www.ronaldopaulinofilho.com.br</span></p>
+<p><b>LinkedIn</b><br><span style="color:var(--suave)">linkedin.com/in/ronaldopaulinofilho</span></p>
+<p><b>Componentes de UI para Interfaces de IA</b><br><span style="color:var(--suave)">www.ronaldopaulinofilho.com.br/estudos/ui-para-ia</span></p>
+</div>
+</div>
+<p class="foot">Agentes precisam de interfaces?</p>
+</section>
+
+<p class="contador" id="contador" aria-live="polite"></p>
+</main>
+<script src="deck.js"></script>
+<script src="web.js"></script>
+</body>
+</html>

@@ -9,7 +9,7 @@ import { TiltCard } from '../ui/TiltCard'
 import { TechChip } from '../ui/TechChip'
 import { projects } from '../../data/projects'
 import { designSystemCase, fluxCrmCase, plataformaVoipCase, softwareJuridicoCase, uiParaIaCase, platformLabel, type CaseStudy } from '../../data/caseStudies'
-import { fluxLandingShowcase, type Showcase } from '../../data/showcase'
+import { fluxLandingShowcase, palestraTdcShowcase, type Showcase } from '../../data/showcase'
 import { ease } from '../../lib/motion'
 import { useLang } from '../../contexts/LanguageContext'
 import type { Project } from '../../types'
@@ -154,7 +154,7 @@ function ShowcaseCard({
 
         {item.liveUrl ? (
           <a
-            href={item.liveUrl}
+            href={item.liveUrl.startsWith('/') ? imgUrl(item.liveUrl) : item.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="self-start ds-btn flex items-center gap-2 text-sm pl-5 pr-4 py-2.5"
@@ -173,24 +173,40 @@ function ShowcaseCard({
         )}
       </div>
 
-      <div
-        className="md:w-80 h-56 md:h-auto relative overflow-hidden cursor-zoom-in shrink-0 bg-neutral-100"
-        onClick={onOpen}
-      >
-        {/* Still on the card, walkthrough only once opened: the video is ~57×
-            heavier, and would otherwise be fetched by anyone scrolling past. */}
-        <Media
-          src={imgUrl(item.image)}
-          alt={locale.title}
-          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-          <ZoomIn
-            size={26}
-            className="text-white opacity-0 group-hover:opacity-90 transition-opacity duration-300 drop-shadow-lg"
+      {item.liveUrl ? (
+        <a
+          href={item.liveUrl.startsWith('/') ? imgUrl(item.liveUrl) : item.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={locale.cta}
+          className="md:w-80 h-56 md:h-auto relative overflow-hidden shrink-0 bg-neutral-100"
+        >
+          <Media
+            src={imgUrl(item.image)}
+            alt={locale.title}
+            className="w-full h-full object-cover object-left transition-transform duration-500 group-hover:scale-105"
           />
+        </a>
+      ) : (
+        <div
+          className="md:w-80 h-56 md:h-auto relative overflow-hidden cursor-zoom-in shrink-0 bg-neutral-100"
+          onClick={onOpen}
+        >
+          {/* Still on the card, walkthrough only once opened: the video is ~57×
+              heavier, and would otherwise be fetched by anyone scrolling past. */}
+          <Media
+            src={imgUrl(item.image)}
+            alt={locale.title}
+            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+            <ZoomIn
+              size={26}
+              className="text-white opacity-0 group-hover:opacity-90 transition-opacity duration-300 drop-shadow-lg"
+            />
+          </div>
         </div>
-      </div>
+      )}
     </TiltCard>
   )
 }
@@ -340,39 +356,44 @@ export function Projects() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
           {showCaseStudy && (
             <>
+              <ShowcaseCard
+                item={palestraTdcShowcase}
+                index={0}
+                onOpen={() => {}}
+              />
               <CaseStudyCard
                 study={designSystemCase}
                 anchorId="case-ds"
-                index={0}
+                index={1}
                 onOpen={() => setOpenCase(designSystemCase)}
               />
               <CaseStudyCard
                 study={softwareJuridicoCase}
                 anchorId="case-juridico"
-                index={1}
+                index={2}
                 onOpen={() => setOpenCase(softwareJuridicoCase)}
               />
               <CaseStudyCard
                 study={fluxCrmCase}
                 anchorId="case-crm"
-                index={2}
+                index={3}
                 onOpen={() => setOpenCase(fluxCrmCase)}
               />
               <CaseStudyCard
                 study={plataformaVoipCase}
                 anchorId="case-voip"
-                index={3}
+                index={4}
                 onOpen={() => setOpenCase(plataformaVoipCase)}
               />
               <CaseStudyCard
                 study={uiParaIaCase}
                 anchorId="estudo-ui-ia"
-                index={4}
+                index={5}
                 onOpen={() => setOpenCase(uiParaIaCase)}
               />
               <ShowcaseCard
                 item={fluxLandingShowcase}
-                index={5}
+                index={6}
                 onOpen={() => setShowcase(fluxLandingShowcase)}
               />
             </>

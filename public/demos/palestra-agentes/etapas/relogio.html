@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relógio — agente</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-relogio">
+  <!-- Uma superfície fina: não roda o agente, só assina os eventos dele -->
+  <div class="relogio" id="tela" aria-live="polite"></div>
+  <p class="legenda">Simulação de relógio · abra ao lado do painel</p>
+
+  <script src="toque.js"></script>
+  <script type="module">
+    const canal = new BroadcastChannel('agente-etapas');
+    const tela = document.querySelector('#tela');
+    const agora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    let estado = { t: 'ocioso', ultimos: [] };
+    let tique;
+
+    function render() {
+      clearInterval(tique);
+      const m = estado;
+      if (m.t === 'pedir') {
+        // Uma decisão por vez, com o mesmo peso para sim e não.
+        // Sem volta: segurar para confirmar, para um toque acidental não enviar nada.
+        tela.innerHTML = `
+          <p class="r-rotulo">Pedir licença</p>
+          <p class="r-titulo">${m.titulo}</p>
+          <p class="r-sub">${m.resumo}${m.irreversivel ? ' · sem volta' : ''}</p>
+          <div class="r-par">
+            ${m.irreversivel
+              ? '<button class="r-btn segurar" id="sim"><span>Segure para confirmar</span></button>'
+              : '<button class="r-btn" id="sim">Confirmar</button>'}
+            <button class="r-btn contorno" id="nao">Recusar</button>
+          </div>
+          <p class="r-nota">Detalhes no painel</p>`;
+        const sim = tela.querySelector('#sim');
+        tela.querySelector('#nao').onclick = () => canal.postMessage({ t: 'decisao', aprovado: false });
+        if (!m.irreversivel) sim.onclick = () => canal.postMessage({ t: 'decisao', aprovado: true });
+        else {
+          let t;
+          const comecar = () => { sim.classList.add('segurando'); t = setTimeout(() => canal.postMessage({ t: 'decisao', aprovado: true }), 1000); };
+          const parar = () => { sim.classList.remove('segurando'); clearTimeout(t); };
+          sim.addEventListener('pointerdown', comecar);
+          ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => sim.addEventListener(ev, parar));
+          sim.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); comecar(); } });
+          sim.addEventListener('keyup', parar);
+        }
+        navigator.vibrate?.(120);
+      } else if (m.t === 'passo') {
+        const seg = () => Math.floor((Date.now() - m.inicio) / 1000);
+        tela.innerHTML = `
+          <p class="r-rotulo">Fazendo agora</p>
+          <p class="r-titulo">${m.titulo}</p>
+          <p class="r-sub" id="estado" data-erro="${!!m.erro}">${m.estado}${m.erro ? '' : ` · ${seg()} s`}</p>
+          <div class="r-par">
+            ${m.erro ? '<button class="r-btn" id="tentar">Tentar de novo</button>' : ''}
+            <button class="r-btn contorno" id="parar">Interromper</button>
+          </div>`;
+        tela.querySelector('#parar').onclick = () => canal.postMessage({ t: 'interromper' });
+        tela.querySelector('#tentar')?.addEventListener('click', () => canal.postMessage({ t: 'tentar' }));
+        if (!m.erro) tique = setInterval(() => { tela.querySelector('#estado').textContent = `${m.estado} · ${seg()} s`; }, 500);
+      } else if (m.t === 'aviso') {
+        // Agir e avisar: curto, depois some. O detalhe fica no log.
+        tela.innerHTML = `
+          <p class="r-rotulo">Feito sozinho</p>
+          <p class="r-titulo">✓ ${m.itens.length} coisa(s)</p>
+          <ul class="r-lista">${m.itens.map(i => `<li>${i}</li>`).join('')}</ul>
+          <button class="r-btn" id="ok">Ok</button>`;
+        tela.querySelector('#ok').onclick = () => { canal.postMessage({ t: 'visto' }); estado = { t: 'ocioso', ultimos: m.ultimos }; render(); };
+        navigator.vibrate?.([60, 40, 60]);
+      } else if (m.t === 'ocupado') {
+        tela.innerHTML = `<p class="r-hora">${agora()}</p><p class="r-sub">O agente está trabalhando…</p>`;
+      } else {
+        tela.innerHTML = `
+          <p class="r-hora">${agora()}</p>
+          <p class="r-sub">Agente: tudo em dia</p>
+          <ul class="r-log">${(m.ultimos ?? []).slice(0, 2).map(e => `<li><span>${e.selo}</span><b>${e.titulo}</b></li>`).join('')}</ul>`;
+      }
+    }
+
+    canal.onmessage = ({ data }) => {
+      // modo passador: o painel pede um toque aqui (o dedo simulado vai até o botão)
+      if (data.t === 'auto-tocar') { Toque.achar(data.alvo).then(el => Toque.tocar(el, { segurar: data.segurar || 0 })); return; }
+      const mudouDeTela = data.t !== estado.t || data.titulo !== estado.titulo || data.estado !== estado.estado;
+      estado = data;
+      if (!(mudouDeTela || data.t === 'ocioso')) return;
+      // mensagens chegam em rajada: uma transição nova pula a anterior, e tudo bem
+      if (document.startViewTransition) document.startViewTransition(render).ready.catch(() => {});
+      else render();
+    };
+    if (window.top !== window) document.querySelector('.legenda').textContent = 'Simulação de relógio';
+    render();
+    canal.postMessage({ t: 'ola' });
+  </script>
+</body>
+</html>
