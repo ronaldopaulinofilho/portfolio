@@ -1753,11 +1753,186 @@ export const plataformaVoipCase: CaseStudy = {
   },
 }
 
+/**
+ * App mobile de uma plataforma de atendimento omnichannel.
+ * Publicado sem o nome da empresa nem do produto, e sem imagens ou dados
+ * reais: o case descreve decisões, não telas do cliente.
+ */
+export const appAtendimentoCase: CaseStudy = {
+  id: 'app-atendimento-case-study',
+  path: '/cases/app-mobile-atendimento-omnichannel',
+  label: 'Case Study',
+  cardRole: 'Product Designer & UX Engineer',
+  cardStack: 'React · TypeScript · Tailwind · Radix UI',
+  platforms: ['ios', 'android'],
+  demo: '/demos/app-atendimento/index.html#/app/a1',
+  images: [],
+  pt: {
+    title: 'App Mobile de uma Plataforma de Atendimento',
+    subtitle:
+      'Três propostas para o app novo em iOS e Android de um CRM omnichannel, com login, chat e telefonia, todas medidas contra a mesma referência: o WhatsApp que a equipe já usa o dia todo.',
+    readMore: 'Ler case completo',
+    demoLabel: 'Abrir o protótipo navegável',
+    meta: {
+      roleLabel: 'Meu Papel',
+      role: 'Product Designer & UX Engineer — análise, design e protótipo navegável em código',
+      durationLabel: 'Período',
+      duration: 'Novembro e dezembro de 2026',
+      toolsLabel: 'Ferramentas / Tecnologias',
+      tools: 'React, TypeScript, Vite, Tailwind CSS e Radix UI',
+      impactLabel: 'Situação',
+      impact: 'Propostas entregues e em avaliação pelo cliente. Ainda não há resultado de uso para medir.',
+    },
+    intro:
+      'Uma plataforma de atendimento que reúne conversas de vários canais, filas, protocolos e dados de CRM precisava de um app novo para iOS e Android, com chat e telefonia. O pedido era propor como o app deveria ser, com três sugestões para o cliente comparar e escolher.\n\nA restrição que guiou tudo: quem usa a plataforma passa o dia no WhatsApp. Se cada coisa estiver onde o WhatsApp a coloca, o treinamento tende a zero. A regra foi copiar a posição, não o visual, e manter o que o WhatsApp não tem e o CRM precisa: fila e captura de conversas, protocolo, etapa do pipeline, notas internas, sentimento e ligação.',
+    sections: [
+      {
+        emoji: '📱',
+        title: 'O app: um layout, dois sistemas',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'O app tem Login, Chat e Telefonia. Em vez de duas versões, desenhei um layout que respeita o padrão de cada plataforma onde o usuário espera: no iOS, título grande, controle segmentado e interruptor; no Android, barra Material, chips e caixa de seleção. A nova conversa é um botão no topo no iPhone e um botão flutuante no Android. O voltar usa o gesto da borda no iOS e o voltar do sistema no Android.',
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Seletor de visões no título ("Atendimentos ▾"), porque um alternador de visões não cabe numa tela de celular.',
+              'Toque longo na conversa para seleção em massa e na mensagem para responder, copiar, encaminhar e favoritar, como no WhatsApp.',
+              'Telefonia pensada para o polegar: discador na metade de baixo da tela, e a chamada minimizada vira uma faixa verde no topo.',
+              'A ligação feita pela conversa deixa um cartão com a gravação no próprio chat.',
+            ],
+          },
+        ],
+      },
+      {
+        emoji: '🧪',
+        title: 'Protótipo em código, com os estados que importam',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Os protótipos são navegáveis e feitos em código, com dados fictícios. Cada sugestão abre direto por um link, e uma barra de apoio troca de sugestão, de estado (normal, carregando, vazio e erro) e de perfil (o Supervisor enxerga o Monitoramento). Um botão "Decisões" mostra, ao lado de cada sugestão, o resumo do porquê de cada escolha, e um modo de apresentação limpa a tela para a reunião.',
+          },
+          {
+            type: 'paragraph',
+            text: 'No app, cada sugestão aparece num iPhone e num Android lado a lado, o que deixa as diferenças entre as plataformas visíveis de uma vez.',
+          },
+        ],
+      },
+      {
+        emoji: '📌',
+        title: 'O que ficou de fora, e por quê',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Uma lista de ideias foi descartada nesta fase, cada uma com o motivo registrado. Reagir com emoji, por exemplo, depende de o produto registrar as reações vindas de cada canal. Fixar mensagem e silenciar conversa precisam de suporte no back-end, fora do escopo. Documentar o que não entrou evita que a conversa com o cliente volte a elas sem contexto.',
+          },
+        ],
+      },
+      {
+        emoji: '💡',
+        title: 'Takeaways',
+        blocks: [
+          {
+            type: 'bullets',
+            items: [
+              'Uma referência que o usuário já domina vale mais que originalidade: copiar a posição, e não o visual, preservou a identidade do produto e cortou o treinamento.',
+              'Para o cliente escolher bem, varie poucas coisas: fixar o que é igual nas três propostas deixa a decisão limpa.',
+              'Documentar prós, contras e dúvidas junto de cada proposta transforma uma reunião de opinião numa reunião de decisão.',
+              'Uma proposta sem uso real tem limites: faltam teste com a equipe e o custo técnico de cada opção.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  en: {
+    title: 'Mobile App for a Customer Service Platform',
+    subtitle:
+      'Three proposals for a new iOS and Android app for an omnichannel CRM, with login, chat and telephony, all measured against the same reference: the WhatsApp the team already uses all day.',
+    readMore: 'Read full case',
+    demoLabel: 'Open the navigable prototype',
+    meta: {
+      roleLabel: 'My Role',
+      role: 'Product Designer & UX Engineer — analysis, design and a navigable prototype built in code',
+      durationLabel: 'Period',
+      duration: 'November and December 2026',
+      toolsLabel: 'Tools / Technologies',
+      tools: 'React, TypeScript, Vite, Tailwind CSS and Radix UI',
+      impactLabel: 'Status',
+      impact: 'Proposals delivered and under review by the client. There is no usage data to measure yet.',
+    },
+    intro:
+      'A customer service platform that brings together conversations from several channels, queues, protocols and CRM data needed a new iOS and Android app, with chat and telephony. The brief was to propose what the app should be, with three proposals for the client to compare and choose.\n\nThe constraint that guided everything: the people who use the platform spend the day in WhatsApp. If everything sits where WhatsApp puts it, training tends to zero. The rule was to copy the position, not the look, and to keep what WhatsApp does not have and the CRM needs: queue and conversation capture, protocol, pipeline stage, internal notes, sentiment and calling.',
+    sections: [
+      {
+        emoji: '📱',
+        title: 'The app: one layout, two systems',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The app has Login, Chat and Telephony. Instead of two versions, I designed one layout that respects each platform’s pattern where users expect it: on iOS, large titles, segmented control and switch; on Android, a Material bar, chips and checkbox. New conversation is a top button on iPhone and a floating button on Android. Back uses the edge gesture on iOS and the system back on Android.',
+          },
+          {
+            type: 'bullets',
+            items: [
+              'A view selector in the title ("Conversations ▾"), because a view switcher does not fit a phone screen.',
+              'Long-press on a conversation for bulk selection and on a message to reply, copy, forward and star, as in WhatsApp.',
+              'Telephony designed for the thumb: dialler in the lower half of the screen, and a minimised call becomes a green strip at the top.',
+              'A call made from the conversation leaves a card with the recording in the chat itself.',
+            ],
+          },
+        ],
+      },
+      {
+        emoji: '🧪',
+        title: 'A prototype in code, with the states that matter',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The prototypes are navigable and built in code, with fictional data. Each proposal opens straight from a link, and a support bar switches proposal, state (normal, loading, empty and error) and profile (the Supervisor sees Monitoring). A "Decisions" button shows, beside each proposal, a summary of why each choice was made, and a presentation mode cleans the screen for the meeting.',
+          },
+          {
+            type: 'paragraph',
+            text: 'In the app, each proposal appears on an iPhone and an Android side by side, which makes the differences between the platforms visible at once.',
+          },
+        ],
+      },
+      {
+        emoji: '📌',
+        title: 'What was left out, and why',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'A list of ideas was set aside in this phase, each with its reason recorded. Reacting with emoji, for example, depends on the product recording reactions coming from each channel. Pinning a message and muting a conversation need back-end support, outside the scope. Documenting what did not make it in keeps the conversation with the client from returning to those ideas without context.',
+          },
+        ],
+      },
+      {
+        emoji: '💡',
+        title: 'Takeaways',
+        blocks: [
+          {
+            type: 'bullets',
+            items: [
+              'A reference users already master beats originality: copying the position rather than the look kept the product’s identity and cut training.',
+              'For the client to choose well, vary few things: fixing what is the same in all proposals keeps the decision clean.',
+              'Documenting pros, cons and open questions with each proposal turns an opinion meeting into a decision meeting.',
+              'A proposal without real use has limits: it lacks testing with the team and the technical cost of each option.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+}
+
 /** Todos os cases com página própria, na ordem em que aparecem na home. */
 export const allCases: CaseStudy[] = [
   designSystemCase,
   softwareJuridicoCase,
   fluxCrmCase,
+  appAtendimentoCase,
   plataformaVoipCase,
   uiParaIaCase,
 ]

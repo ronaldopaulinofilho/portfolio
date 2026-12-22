@@ -12,6 +12,7 @@ export const ROTAS = [
   { path: '/cases/design-system-saas-b2b', priority: '0.8', changefreq: 'yearly', fontes: ['src/data/caseStudies.ts'] },
   { path: '/cases/redesign-software-juridico', priority: '0.8', changefreq: 'yearly', fontes: ['src/data/caseStudies.ts'] },
   { path: '/cases/redesign-crm-omnichannel-ia', priority: '0.8', changefreq: 'yearly', fontes: ['src/data/caseStudies.ts'] },
+  { path: '/cases/app-mobile-atendimento-omnichannel', priority: '0.8', changefreq: 'yearly', fontes: ['src/data/caseStudies.ts'] },
   { path: '/cases/painel-plataforma-voip', priority: '0.8', changefreq: 'yearly', fontes: ['src/data/caseStudies.ts'] },
   { path: '/estudos/ui-para-ia', priority: '0.8', changefreq: 'yearly', fontes: ['src/data/caseStudies.ts'] },
 ]

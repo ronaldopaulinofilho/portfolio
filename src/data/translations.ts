@@ -14,16 +14,13 @@ export const translations = {
     hero: {
       label: 'hero',
       badge: 'Porto Alegre · disponível para novos projetos',
-      tagline: '// Design Systems Specialist',
       heading: ['Product Designer', '& UX Engineer'],
       cta: 'Projetos',
-      cv: 'Baixar Currículo',
-      cvFile: 'Curriculo-Ronaldo-Paulino.pdf',
     },
     about: {
       label: 'sobre',
       heading: ['Estratégia, design', 'e código.'],
-      body: 'Product Designer & UX Engineer com mais de 5 anos em produtos SaaS B2B de alta complexidade, de logística a CRM e telefonia. Desenho no Figma, valido com quem usa e implemento em React, Vue.js e TypeScript — o que encurta o caminho entre a solução validada e o produto em produção. MBA em UX Design pela PUCRS e palestrante no TDC 2023 sobre Design Systems. Antes da tecnologia, foram 10 anos na advocacia e na docência universitária: daí vêm a comunicação escrita, a documentação e o hábito de alinhar stakeholders.',
+      body: 'Product Designer & UX Engineer com mais de 6 anos em produtos SaaS B2B de alta complexidade, de logística a CRM e telefonia. Design System e IA Specialist. Desenho no Figma, valido com quem usa e implemento em React, Vue.js e TypeScript — o que encurta o caminho entre a solução validada e o produto em produção. MBA em UX Design pela PUCRS e palestrante no TDC 2023 sobre Design Systems e no TDCx 2026 com “Agentes de IA precisam de interface?”. Antes da tecnologia, foram 10 anos na advocacia e na docência universitária: daí vêm a comunicação escrita, a documentação e o hábito de alinhar stakeholders.',
       areas: [
         {
           title: 'Design Systems e escala',
@@ -117,16 +114,13 @@ export const translations = {
     hero: {
       label: 'hero',
       badge: 'Porto Alegre, Brazil · available for new projects',
-      tagline: '// Design Systems Specialist',
       heading: ['Product Designer', '& UX Engineer'],
       cta: 'Projects',
-      cv: 'Download Resume',
-      cvFile: 'Resume-Ronaldo-Paulino.pdf',
     },
     about: {
       label: 'about',
       heading: ['Strategy, design', 'and code.'],
-      body: 'Product Designer & UX Engineer with over 5 years on high-complexity B2B SaaS products, from logistics to CRM and telephony. I design in Figma, validate with the people who use the product and build in React, Vue.js and TypeScript — shortening the path from a validated solution to production. MBA in UX Design from PUCRS and speaker at TDC 2023 on Design Systems. Before tech, I spent 10 years in law and university teaching: that is where my written communication, documentation and stakeholder alignment come from.',
+      body: 'Product Designer & UX Engineer with over 6 years on high-complexity B2B SaaS products, from logistics to CRM and telephony. Design System and AI Specialist. I design in Figma, validate with the people who use the product and build in React, Vue.js and TypeScript — shortening the path from a validated solution to production. MBA in UX Design from PUCRS and speaker at TDC 2023 on Design Systems and at TDCx 2026 with “Do AI agents need an interface?”. Before tech, I spent 10 years in law and university teaching: that is where my written communication, documentation and stakeholder alignment come from.',
       areas: [
         {
           title: 'Design Systems at Scale',

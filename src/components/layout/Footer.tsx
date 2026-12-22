@@ -1,5 +1,5 @@
 import { Mail } from 'lucide-react'
-import { IconBehance, IconLinkedin } from '../ui/BrandIcons'
+import { IconLinkedin } from '../ui/BrandIcons'
 import { contact } from '../../data/contact'
 import { useLang } from '../../contexts/LanguageContext'
 
@@ -7,7 +7,6 @@ export function Footer() {
   const { t } = useLang()
 
   const socials = [
-    { icon: <IconBehance size={16} />, href: contact.behance.url, label: 'Behance' },
     { icon: <IconLinkedin size={16} />, href: contact.linkedin.url, label: 'LinkedIn' },
     { icon: <Mail size={16} />, href: `mailto:${contact.email}`, label: 'Email' },
   ]

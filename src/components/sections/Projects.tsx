@@ -8,7 +8,7 @@ import { Media } from '../ui/Media'
 import { TiltCard } from '../ui/TiltCard'
 import { TechChip } from '../ui/TechChip'
 import { projects } from '../../data/projects'
-import { designSystemCase, fluxCrmCase, plataformaVoipCase, softwareJuridicoCase, uiParaIaCase, platformLabel, type CaseStudy } from '../../data/caseStudies'
+import { designSystemCase, fluxCrmCase, appAtendimentoCase, plataformaVoipCase, softwareJuridicoCase, uiParaIaCase, platformLabel, type CaseStudy } from '../../data/caseStudies'
 import { fluxLandingShowcase, palestraTdcShowcase, type Showcase } from '../../data/showcase'
 import { ease } from '../../lib/motion'
 import { useLang } from '../../contexts/LanguageContext'
@@ -380,20 +380,26 @@ export function Projects() {
                 onOpen={() => setOpenCase(fluxCrmCase)}
               />
               <CaseStudyCard
+                study={appAtendimentoCase}
+                anchorId="case-app-atendimento"
+                index={4}
+                onOpen={() => setOpenCase(appAtendimentoCase)}
+              />
+              <CaseStudyCard
                 study={plataformaVoipCase}
                 anchorId="case-voip"
-                index={4}
+                index={5}
                 onOpen={() => setOpenCase(plataformaVoipCase)}
               />
               <CaseStudyCard
                 study={uiParaIaCase}
                 anchorId="estudo-ui-ia"
-                index={5}
+                index={6}
                 onOpen={() => setOpenCase(uiParaIaCase)}
               />
               <ShowcaseCard
                 item={fluxLandingShowcase}
-                index={6}
+                index={7}
                 onOpen={() => setShowcase(fluxLandingShowcase)}
               />
             </>

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowRight, FileText } from 'lucide-react'
-import { IconBehance, IconLinkedin } from '../ui/BrandIcons'
+import { ArrowDown, ArrowRight } from 'lucide-react'
+import { IconLinkedin } from '../ui/BrandIcons'
 import { MediaPill } from '../ui/MediaPill'
 import { contact } from '../../data/contact'
 import { useLang } from '../../contexts/LanguageContext'
@@ -137,7 +137,6 @@ export function Hero() {
   const opacidade = useTransform(progresso, [0, 1], [1, 0.2])
 
   const socials = [
-    { icon: <IconBehance size={16} />, href: contact.behance.url, label: 'Behance' },
     { icon: <IconLinkedin size={16} />, href: contact.linkedin.url, label: 'LinkedIn' },
   ]
 
@@ -172,15 +171,6 @@ export function Hero() {
           ))}
 
           <a
-            href={`${import.meta.env.BASE_URL}${t.hero.cvFile}`}
-            download
-            className="ds-btn-light h-9 px-4 hidden sm:flex items-center gap-2 text-sm"
-          >
-            <FileText size={14} />
-            {t.hero.cv}
-          </a>
-
-          <a
             href="#projects"
             className="ds-btn h-9 px-5 flex items-center gap-2 text-sm"
           >
@@ -195,9 +185,6 @@ export function Hero() {
         className="absolute bottom-0 left-0 right-0 z-10 px-8 sm:px-12 pb-14 sm:pb-16"
         style={{ scale: escala, opacity: opacidade, transformOrigin: 'left bottom' }}
       >
-        <p className="font-mono text-xs text-neutral-600 mb-3 tracking-wider">
-          {t.hero.tagline}
-        </p>
         <h1 className="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-neutral-900" style={{ lineHeight: '0.88' }}>
           {t.hero.heading[0]}<FigmaCursor />
           <br />

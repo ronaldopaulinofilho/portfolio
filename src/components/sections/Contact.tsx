@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Mail, ArrowUpRight } from 'lucide-react'
-import { IconBehance, IconLinkedin } from '../ui/BrandIcons'
+import { IconLinkedin } from '../ui/BrandIcons'
 import { ColorIcon, type IconTone } from '../ui/ColorIcon'
 import { contact } from '../../data/contact'
 import { useLang } from '../../contexts/LanguageContext'
@@ -18,13 +18,6 @@ export function Contact() {
       label: 'Email',
       value: contact.email,
       href: `mailto:${contact.email}`,
-    },
-    {
-      tone: 'sky' as IconTone,
-      icon: <IconBehance size={18} />,
-      label: 'Behance',
-      value: contact.behance.display,
-      href: contact.behance.url,
     },
     {
       tone: 'blue' as IconTone,
